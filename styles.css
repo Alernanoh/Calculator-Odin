@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.calculator {
+    background-color: #0f3460;
+    border-radius: 16px;
+    padding: 25px;
+    width: 350px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.title {
+    color: #e94560;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.display {
+    background-color: #0d2a4d;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 2px solid #1a508b;
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.3);
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#display {
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 600;
+    text-align: right;
+    letter-spacing: 1px;
+    word-break: break-all;
+    min-height: 40px;
+}
+
+.current-operation {
+    color: #7d8da7;
+    font-size: 16px;
+    text-align: right;
+    min-height: 22px;
+    font-weight: 500;
+}
+
+/* Flexbox layout for buttons */
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.button-row {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+/* All buttons get flex: 1 to distribute space evenly */
+button {
+    border: none;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    padding: 18px 5px;
+    outline: none;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.number {
+    background: linear-gradient(145deg, #1a508b, #0d3a6e);
+    border: 1px solid #2a6cb0;
+}
+
+.number:hover {
+    background: linear-gradient(145deg, #2a6cb0, #1a508b);
+    border-color: #3a7cd0;
+}
+
+.operator {
+    background: linear-gradient(145deg, #e94560, #c93550);
+    border: 1px solid #f95570;
+}
+
+.operator:hover {
+    background: linear-gradient(145deg, #f95570, #e94560);
+    border-color: #ff6570;
+}
+
+.clear {
+    background: linear-gradient(145deg, #ff9a3c, #ff7a2c);
+    border: 1px solid #ffaa4c;
+    flex: 2; /* Make Clear button twice as wide */
+}
+
+.clear:hover {
+    background: linear-gradient(145deg, #ffaa4c, #ff9a3c);
+    border-color: #ffba5c;
+}
+
+/* Style for the equals button (it will be in its own row) */
+.button-row:last-child button {
+    background: linear-gradient(145deg, #00b894, #009874);
+    border: 1px solid #00c8a4;
+}
+
+.button-row:last-child button:hover {
+    background: linear-gradient(145deg, #00c8a4, #00b894);
+    border-color: #00d8b4;
+}
+
+/* Media query for mobile responsiveness */
+@media (max-width: 400px) {
+    .calculator {
+        width: 100%;
+        max-width: 320px;
+        padding: 20px;
+    }
+
+    button {
+        padding: 16px 5px;
+        font-size: 20px;
+    }
+
+    #display {
+        font-size: 32px;
+    }
+
+    .title {
+        font-size: 22px;
+    }
+}
+
+/* Add a subtle animation for button presses */
+@keyframes buttonPress {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+button:active {
+    animation: buttonPress 0.1s ease;
+}
+
+/* Add a glow effect to the display */
+.display {
+    position: relative;
+}
+
+.display::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 10px;
+    background: linear-gradient(45deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        transparent 100%);
+    pointer-events: none;
+}

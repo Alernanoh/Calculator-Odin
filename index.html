@@ -6,20 +6,55 @@
         <title>Calculator</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="./styles.css" type="text/css" media="screen" />
+
 
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <!-- Place favicon.ico in the root directory -->
 
     </head>
     <body>
-        <!--[if lt IE 8]>
-            <p class="browserupgrade">
-            You are using an <strong>outdated</strong> browser. Please
-            <a href="http://browsehappy.com/">upgrade your browser</a> to improve
-            your experience.
-            </p>
-        <![endif]-->
+        <div class="calculator">
+            <div class="title"> Odin calculator</div>
+            <div class="display">
+                <div class="current-operation" id="current-operation"></div>
+                <div id="display">0</div>
+            </div>
+            <div class="buttons">
+                <div class='button-row'>
+                <button class="clear">Clear</button>
+                <button class="operator">/</button>
+                <button class="operator">x</button>
+                </div>
+                <div class="button-row">
+                <button class="operator">-</button>
+                <button class="operator">+</button>
+                <div style="flex: 1;"></div>
+                </div>
 
+                <div class="button-row">
+                <button class="number">1</button>
+                <button class="number">2</button>
+                <button class="number">3</button>
+                </div>
+                <div class="button-row">
+                <button class="number">4</button>
+                <button class="number">5</button>
+                <button class="number">6</button>
+                </div>
+                <div class="button-row">
+                <button class="number">7</button>
+                <button class="number">8</button>
+                <button class="number">9</button>
+                </div>
+                <div class="button-row">
+                <button class="number">0</button>
+                </div>
+                <div class="button-row">
+                <button class="operator">=</button>
+                </div>
+            </div>
 
+        </div>
     </body>
 </html>
