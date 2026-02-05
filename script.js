@@ -1,9 +1,9 @@
-let number1;
-let number2;
+let number1 = "";
+let number2 = 0;
 let operator;
 let currentValue;
-let display = document.getElementById('display');
-let numberPressed = document.getElementsByClassName('number');
+const display = document.getElementById('display');
+const numberPressed = document.getElementsByClassName('number');
 
 
 
@@ -36,41 +36,58 @@ function operate(operator, number1, number2) {
 		return multiply(number1, number2);
 	} else if (operator == "/") {
 		return divide(number1, number2);
+	} else if (operator == '=') {
+		console.log("Mostrando el resultado.")
 	} else {
 		alert("Not a valid operation");
 	}
 }
 
-function changeDisplay() {
-	display.innerText = currentValue || '0';
+// Display related functions
+function displayFirstNumber(value) {
+	number1 += value;
+	display.innerText = number1 || '0';
+	return number1;
 }
 
-function appendNumber(number) {
-	if (currentValue == undefined) {
-		currentValue = number;
-	} else {
-		currentValue += number;
+function displaySecondNumber(value) {
+	number2 += value;
+	display.innerText = number2 || '0';
+	return number2;
+}
+
+function displayResult(value) {
+	display.innerText = value;
+}
+
+function clearDisplay() {
+	display.innerText = '0';
+}
+
+function getPressedNumber() {
+	for (let i = 0; i < numberPressed.length; i++) {
+		console.log(numberPressed[i].innerText);
+		numberPressed[i].addEventListener('click', function () {
+			currentValue = numberPressed[i].innerText;
+			if (operator == undefined) {
+				displayFirstNumber(currentValue);
+			} else if (operator !== undefined) {
+				displaySecondNumber(currentValue);
+			}
+		})
 	}
-	changeDisplay();
-
 }
-
-for (let button of numberPressed) {
-	button.addEventListener('click', function () {
-		appendNumber(this.innerText);
-	});
-}
+getPressedNumber();
 
 const operators = document.getElementsByClassName('operator');
-for (let operatorButton of operators) {
-	operatorButton.addEventListener('click', function () {
-		if (currentValue !== undefined) {
-			number1 = parseFloat(currentValue);
-			operator = this.innerText;
-			currentValue = undefined;
-		}
-	});
+function getPressedOperator() {
+	for (let i = 0; i < operators.length; i++) {
+		operators[i].addEventListener('click', function () {
+			operator = operators[i].innerText;
+		})
+	}
 }
+getPressedOperator();
 
 const equalButton = document.querySelector('.operator-equal');
 equalButton.addEventListener('click', function () {
@@ -78,13 +95,14 @@ equalButton.addEventListener('click', function () {
 	console.log(number2);
 	console.log(currentValue);
 	console.log(operator);
-
-	if (number1 !== undefined && operator && currentValue !== undefined) {
-		number2 = parseFloat(currentValue);
+	if (number1 !== undefined && operator && number2 !== undefined) {
+		number1 = parseInt(number1);
+		number2 = parseInt(number2);
 		const result = operate(operator, number1, number2);
 		currentValue = result;
-		changeDisplay();
-		number1 = undefined;
+		displayResult(result);
+		number1 = '';
+		number2 = ''
 		operator = undefined;
 	} else {
 		alert("some of the values are undefined");
@@ -93,11 +111,11 @@ equalButton.addEventListener('click', function () {
 
 const clearButton = document.querySelector('.clear');
 clearButton.addEventListener('click', function () {
-	number1 = undefined;
-	number2 = undefined;
+	number1 = '';
+	number2 = '';
 	operator = undefined;
-	currentValue = undefined;
-	changeDisplay();
+	currentValue = '0';
+	clearDisplay();
 });
 
 
