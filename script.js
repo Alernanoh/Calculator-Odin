@@ -1,7 +1,8 @@
 let number1 = "";
-let number2 = 0;
+let number2 = "";
 let operator;
 let currentValue;
+let operatorcount = 0;
 const display = document.getElementById('display');
 const numberPressed = document.getElementsByClassName('number');
 const operators = document.getElementsByClassName('operator');
@@ -37,7 +38,12 @@ function operate(operator, number1, number2) {
 	} else if (operator == "x") {
 		return multiply(number1, number2);
 	} else if (operator == "/") {
-		return divide(number1, number2);
+		if (number2 == 0) {
+			alert("You can't divide by 0");
+			clearDisplay();
+		} else {
+			return divide(number1, number2);
+		}
 	} else {
 		alert("Not a valid operation");
 	}
@@ -47,21 +53,18 @@ function operate(operator, number1, number2) {
 function displayFirstNumber(value) {
 	number1 += value;
 	display.innerText = number1 || '0';
-	return number1;
 }
-
 function displaySecondNumber(value) {
 	number2 += value;
 	display.innerText = number2 || '0';
-	return number2;
 }
 
-function displayResult(value) {
+function displayValue(value) {
 	display.innerText = value;
 }
 
 function clearDisplay() {
-	display.innerText = '0';
+	display.innerText = '0' || 0;
 }
 
 // --------------------------------------------------------------------------------------"Functiolanity" functions------------------------------------------------------------------------//
@@ -69,11 +72,11 @@ function clearDisplay() {
 function getPressedNumber() {
 	for (let i = 0; i < numberPressed.length; i++) {
 		numberPressed[i].addEventListener('click', function () {
-			currentValue = numberPressed[i].innerText;
+			let currentNumberPressed = numberPressed[i].innerText;
 			if (operator == undefined) {
-				displayFirstNumber(currentValue);
+				displayFirstNumber(currentNumberPressed);
 			} else if (operator !== undefined) {
-				displaySecondNumber(currentValue);
+				displaySecondNumber(currentNumberPressed);
 			}
 		})
 	}
@@ -82,8 +85,31 @@ function getPressedNumber() {
 function getPressedOperator() {
 	for (let i = 0; i < operators.length; i++) {
 		operators[i].addEventListener('click', function () {
-			operator = operators[i].innerText;
+			operatorcount++;
+			if (operator == undefined) {
+				operator = operators[i].innerText;
+			} else if (operator !== undefined) {
+				resultForTwoOrMore();
+				operator = operators[i].innerText;
+			} else if (operatorcount > 1 && number2 == "" && operator !== undefined) {
+				alert("please enter a second number");
+				clearDisplay();
+			}
 		})
+	}
+}
+
+function resultForTwoOrMore() {
+	if (number1 !== undefined && operator && number2 !== undefined) {
+		number1 = parseInt(number1);
+		number2 = parseInt(number2);
+		const result = operate(operator, number1, number2);
+		displayValue(parseFloat(result).toFixed(9));
+		currentValue = result;
+		number1 = currentValue;
+		number2 = '';
+	} else {
+		alert("some of the values are undefined");
 	}
 }
 
@@ -93,12 +119,12 @@ equalButton.addEventListener('click', function () {
 		number2 = parseInt(number2);
 		const result = operate(operator, number1, number2);
 		currentValue = result;
-		displayResult(result);
-		number1 = '';
-		number2 = ''
+		displayValue(parseFloat(result).toFixed(9));
 		operator = undefined;
+		number1 = "";
+		number2 = "";
 	} else {
-		alert("some of the values are undefined");
+		alert("Please enter a valid expression");
 	}
 });
 
