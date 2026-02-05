@@ -1,60 +1,63 @@
 <!doctype html>
 <html class="no-js" lang="">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>Calculator</title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="./styles.css" type="text/css" media="screen" />
 
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<title>Calculator</title>
+	<meta name="description" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="./styles.css" type="text/css" media="screen" />
+	<script type="text/javascript" src="./script.js" defer></script>
 
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-        <!-- Place favicon.ico in the root directory -->
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<!-- Place favicon.ico in the root directory -->
 
-    </head>
-    <body>
-        <div class="calculator">
-            <div class="title"> Odin calculator</div>
-            <div class="display">
-                <div class="current-operation" id="current-operation"></div>
-                <div id="display">0</div>
-            </div>
-            <div class="buttons">
-                <div class='button-row'>
-                <button class="clear">Clear</button>
-                <button class="operator">/</button>
-                <button class="operator">x</button>
-                </div>
-                <div class="button-row">
-                <button class="operator">-</button>
-                <button class="operator">+</button>
-                <div style="flex: 1;"></div>
-                </div>
+</head>
 
-                <div class="button-row">
-                <button class="number">1</button>
-                <button class="number">2</button>
-                <button class="number">3</button>
-                </div>
-                <div class="button-row">
-                <button class="number">4</button>
-                <button class="number">5</button>
-                <button class="number">6</button>
-                </div>
-                <div class="button-row">
-                <button class="number">7</button>
-                <button class="number">8</button>
-                <button class="number">9</button>
-                </div>
-                <div class="button-row">
-                <button class="number">0</button>
-                </div>
-                <div class="button-row">
-                <button class="operator">=</button>
-                </div>
-            </div>
+<body>
+	<div class="calculator">
+		<div class="title"> Odin calculator</div>
+		<div class="display">
+			<div class="current-operation" id="current-operation"></div>
+			<div id="display">0</div>
+		</div>
+		<div class="buttons">
+			<div class='button-row'>
+				<button class="clear">Clear</button>
+				<button class="operator">/</button>
+				<button class="operator">x</button>
+			</div>
+			<div class="button-row">
+				<button class="operator">-</button>
+				<button class="operator">+</button>
+				<div style="flex: 1;"></div>
+			</div>
 
-        </div>
-    </body>
+			<div class="button-row">
+				<button class="number">1</button>
+				<button class="number">2</button>
+				<button class="number">3</button>
+			</div>
+			<div class="button-row">
+				<button class="number">4</button>
+				<button class="number">5</button>
+				<button class="number">6</button>
+			</div>
+			<div class="button-row">
+				<button class="number">7</button>
+				<button class="number">8</button>
+				<button class="number">9</button>
+			</div>
+			<div class="button-row">
+				<button class="number">0</button>
+			</div>
+			<div class="button-row">
+				<button class="operator operator-equal">=</button>
+			</div>
+		</div>
+
+	</div>
+</body>
+
 </html>
