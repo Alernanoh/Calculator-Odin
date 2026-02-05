@@ -4,9 +4,11 @@ let operator;
 let currentValue;
 const display = document.getElementById('display');
 const numberPressed = document.getElementsByClassName('number');
+const operators = document.getElementsByClassName('operator');
+const equalButton = document.querySelector('.operator-equal');
+const clearButton = document.querySelector('.clear');
 
-
-
+// -----------------------------------------------------Funcitons for the operations and also to operate based on the operations assigned.--------------------------------------------------------//
 function add(number1, number2) {
 	let result = number1 + number2;
 	return result;
@@ -36,14 +38,12 @@ function operate(operator, number1, number2) {
 		return multiply(number1, number2);
 	} else if (operator == "/") {
 		return divide(number1, number2);
-	} else if (operator == '=') {
-		console.log("Mostrando el resultado.")
 	} else {
 		alert("Not a valid operation");
 	}
 }
 
-// Display related functions
+// --------------------------------------------------------------Display related functions------------------------------------------------------------------------//
 function displayFirstNumber(value) {
 	number1 += value;
 	display.innerText = number1 || '0';
@@ -64,9 +64,10 @@ function clearDisplay() {
 	display.innerText = '0';
 }
 
+// --------------------------------------------------------------------------------------"Functiolanity" functions------------------------------------------------------------------------//
+
 function getPressedNumber() {
 	for (let i = 0; i < numberPressed.length; i++) {
-		console.log(numberPressed[i].innerText);
 		numberPressed[i].addEventListener('click', function () {
 			currentValue = numberPressed[i].innerText;
 			if (operator == undefined) {
@@ -77,9 +78,7 @@ function getPressedNumber() {
 		})
 	}
 }
-getPressedNumber();
 
-const operators = document.getElementsByClassName('operator');
 function getPressedOperator() {
 	for (let i = 0; i < operators.length; i++) {
 		operators[i].addEventListener('click', function () {
@@ -87,14 +86,8 @@ function getPressedOperator() {
 		})
 	}
 }
-getPressedOperator();
 
-const equalButton = document.querySelector('.operator-equal');
 equalButton.addEventListener('click', function () {
-	console.log(number1);
-	console.log(number2);
-	console.log(currentValue);
-	console.log(operator);
 	if (number1 !== undefined && operator && number2 !== undefined) {
 		number1 = parseInt(number1);
 		number2 = parseInt(number2);
@@ -109,7 +102,6 @@ equalButton.addEventListener('click', function () {
 	}
 });
 
-const clearButton = document.querySelector('.clear');
 clearButton.addEventListener('click', function () {
 	number1 = '';
 	number2 = '';
@@ -118,5 +110,5 @@ clearButton.addEventListener('click', function () {
 	clearDisplay();
 });
 
-
-
+getPressedNumber();
+getPressedOperator();
